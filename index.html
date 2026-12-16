@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RadioNook — Internet radio for your Mac</title>
+  <meta name="description" content="Find stations, import your playlists and pin a mini player to your desktop. Free for macOS 14 and later.">
+  <link rel="icon" href="docs/images/app-icon.png">
+  <style>
+    :root { color-scheme:light dark; --ink:#19152a; --muted:#524d68; --paper:#fbfaff; --accent:#7330b5; --line:#26105521 }
+    * { box-sizing:border-box }
+    body { margin:auto; max-width:1100px; padding:32px 5%; color:var(--ink); background:radial-gradient(ellipse at 86% 22%,#ab67ff2b,transparent 58%), var(--paper); font:17px/1.55 system-ui,sans-serif }
+    header,footer { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+    header { font-size:22px; font-weight:750; letter-spacing:-.7px }
+    header a { margin-left:auto; font-size:15px; letter-spacing:0 }
+    main,section { display:grid; grid-template-columns:1.13fr 1fr; align-items:center; gap:7%; padding:56px 0 }
+    h1,h2 { font-family:ui-rounded,system-ui,sans-serif; line-height:1.04; letter-spacing:-.045em; margin:0 }
+    h1 { font-size:clamp(44px,6.1vw,76px) }
+    h2 { font-size:clamp(32px,4vw,48px) }
+    span,a { color:var(--accent) }
+    a { text-underline-offset:.2em }
+    p,small,footer { color:var(--muted) }
+    .download { display:inline-block; padding:14px 23px; margin:12px 0; background:linear-gradient(115deg,#ab1e6e,#6639c8); font-weight:700; color:white; text-decoration:none; border-radius:28px }
+    .download:hover { filter:brightness(1.13) }
+    small { display:block; font-size:14px }
+    picture img { display:block; width:100%; max-width:370px; margin:auto; border-radius:16px; filter:drop-shadow(0 18px 28px #24124f2e) }
+    section,footer { border-top:1px solid var(--line) }
+    section img { max-width:340px }
+    footer { padding:24px 0; font-size:14px; justify-content:space-between }
+    @media(prefers-color-scheme:dark) { :root { --ink:#fff; --paper:#0e0e19; --muted:#c1bed6; --accent:#c59aff; --line:#ffffff26 } }
+    @media(max-width:740px) { main,section { grid-template-columns:1fr; gap:36px; padding:36px 0 } section picture { order:1 } }
+  </style>
+</head>
+<body>
+  <header><img src="docs/images/app-icon.png" width="46" height="46" alt="">RadioNook<a href="https://github.com/robo-sk/radionook#get-started">User guide</a></header>
+  <main>
+    <div>
+      <h1>Your radio,<br>in the <span>menu bar.</span></h1>
+      <p>Find a local station, tune in across the world or bring your own M3U playlist. Your favorites are always one click away.</p>
+      <a class="download" href="https://github.com/robo-sk/radionook/releases">View releases</a>
+      <small>Free · macOS 14 or later · Apple silicon and Intel</small>
+      <p id="availability">Check the releases page for availability.</p>
+    </div>
+    <picture>
+      <source media="(prefers-color-scheme:dark)" srcset="docs/images/menu-player.png">
+      <img src="docs/images/menu-player-light.png" alt="RadioNook showing the Daily mix playlist, current track and upcoming song">
+    </picture>
+  </main>
+  <section>
+    <picture>
+      <source media="(prefers-color-scheme:dark)" srcset="docs/images/mini-player.png">
+      <img src="docs/images/mini-player-light.png" alt="The floating RadioNook mini player with playback controls">
+    </picture>
+    <div>
+      <h2>Keep a song in sight.</h2>
+      <p>Pin the mini player above your windows or let it sit on the desktop. Choose light or dark, or follow your Mac’s appearance.</p>
+      <a href="https://github.com/robo-sk/radionook#artwork-and-privacy">How RadioNook handles your data</a>
+    </div>
+  </section>
+  <footer><small>RadioNook · Published by itinn s.r.o.</small><a href="https://github.com/robo-sk/radionook/issues">Get help</a></footer>
+  <script>
+    const message = document.getElementById('availability');
+    const button = document.querySelector('.download');
+    fetch('https://api.github.com/repos/robo-sk/radionook/releases/latest', {credentials: 'omit'})
+      .then(async response => {
+        if (response.status === 404) {
+          message.textContent = 'The first public release is coming soon.';
+          return;
+        }
+        if (!response.ok) return;
+        const release = await response.json();
+        if (release.draft || release.prerelease || !release.assets.some(file => file.name === 'RadioNook.zip')) return;
+        button.href = 'https://github.com/robo-sk/radionook/releases/latest/download/RadioNook.zip';
+        button.textContent = 'Download for Mac ↓';
+        message.textContent = 'Open the ZIP, drag RadioNook into Applications and launch it. Click the radio icon to pick your first station.';
+      })
+      .catch(() => { /* Keep the direct link to Releases when the API is offline. */ });
+  </script>
+</body>
+</html>
