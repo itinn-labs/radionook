@@ -32,12 +32,12 @@
   </style>
 </head>
 <body>
-  <header><img src="docs/images/app-icon.png" width="46" height="46" alt="">RadioNook<a href="https://github.com/robo-sk/radionook#get-started">User guide</a></header>
+  <header><img src="docs/images/app-icon.png" width="46" height="46" alt="">RadioNook<a href="https://github.com/itinn-labs/radionook#get-started">User guide</a></header>
   <main>
     <div>
       <h1>Your radio,<br>in the <span>menu bar.</span></h1>
       <p>Find a local station, tune in across the world or bring your own M3U playlist. Your favorites are always one click away.</p>
-      <a class="download" href="https://github.com/robo-sk/radionook/releases">View releases</a>
+      <a class="download" href="https://github.com/itinn-labs/radionook/releases">View releases</a>
       <small>Free · macOS 14 or later · Apple silicon and Intel</small>
       <p id="availability">Check the releases page for availability.</p>
     </div>
@@ -54,14 +54,14 @@
     <div>
       <h2>Keep a song in sight.</h2>
       <p>Pin the mini player above your windows or let it sit on the desktop. Choose light or dark, or follow your Mac’s appearance.</p>
-      <a href="https://github.com/robo-sk/radionook#artwork-and-privacy">How RadioNook handles your data</a>
+      <a href="https://github.com/itinn-labs/radionook#artwork-and-privacy">How RadioNook handles your data</a>
     </div>
   </section>
-  <footer><small>RadioNook · Published by itinn s.r.o.</small><a href="https://github.com/robo-sk/radionook/issues">Get help</a></footer>
+  <footer><small>RadioNook · Published by itinn s.r.o.</small><a href="https://github.com/itinn-labs/radionook/issues">Get help</a></footer>
   <script>
     const message = document.getElementById('availability');
     const button = document.querySelector('.download');
-    fetch('https://api.github.com/repos/robo-sk/radionook/releases/latest', {credentials: 'omit'})
+    fetch('https://api.github.com/repos/itinn-labs/radionook/releases/latest', {credentials: 'omit'})
       .then(async response => {
         if (response.status === 404) {
           message.textContent = 'The first public release is coming soon.';
@@ -70,7 +70,7 @@
         if (!response.ok) return;
         const release = await response.json();
         if (release.draft || release.prerelease || !release.assets.some(file => file.name === 'RadioNook.zip')) return;
-        button.href = 'https://github.com/robo-sk/radionook/releases/latest/download/RadioNook.zip';
+        button.href = 'https://github.com/itinn-labs/radionook/releases/latest/download/RadioNook.zip';
         button.textContent = 'Download for Mac ↓';
         message.textContent = 'Open the ZIP, drag RadioNook into Applications and launch it. Click the radio icon to pick your first station.';
       })

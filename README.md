@@ -5,7 +5,7 @@
 
 ## Install on your Mac
 
-Check [Releases](https://github.com/robo-sk/radionook/releases) for availability. Once a stable release is available, follow these steps.
+Check [Releases](https://github.com/itinn-labs/radionook/releases) for availability. Once a stable release is available, follow these steps.
 
 1. Download **RadioNook.zip** from [radionook.itinn.eu](https://radionook.itinn.eu/).
 2. Open the ZIP and drag **RadioNook.app** into **Applications**.
